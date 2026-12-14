@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nota 隐私政策</title>
+    <style>
+      body {
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 0 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+        line-height: 1.75;
+        color: #1f2328;
+      }
+      h1 { font-size: 26px; margin-bottom: 4px; }
+      h2 { font-size: 18px; margin-top: 32px; }
+      .muted { color: #6b7280; font-size: 13px; }
+      code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>Nota 隐私政策</h1>
+    <p class="muted">生效日期：2026-12-14</p>
+
+    <p>
+      Nota 是一个 Chrome 新标签页 Markdown 笔记扩展。本政策说明 Nota
+      如何处理你的数据。
+    </p>
+
+    <h2>我们不收集数据</h2>
+    <p>
+      Nota 不收集、不上传、不传输、不出售任何用户数据。没有账号、没有云端同步、没有分析统计、没有广告、没有遥测。
+    </p>
+
+    <h2>数据保存在哪里</h2>
+    <ul>
+      <li>笔记正文、笔记索引和设置保存在浏览器本机的 <code>chrome.storage.local</code>。</li>
+      <li>扩展不包含任何远程请求；所有代码、字体、KaTeX、Mermaid 与编辑器资源均打包在扩展内。</li>
+      <li>笔记中的图片以内嵌 data URL 保存在同一条笔记正文中。</li>
+    </ul>
+
+    <h2>权限用途</h2>
+    <ul>
+      <li><code>storage</code>：保存笔记和设置。</li>
+      <li><code>unlimitedStorage</code>：解除 <code>chrome.storage.local</code> 的 10 MB 配额，确保含图片的笔记可以保存。</li>
+      <li>新标签页覆盖：用 Markdown 编辑器替换 Chrome 新标签页。</li>
+    </ul>
+
+    <h2>数据删除</h2>
+    <p>
+      删除笔记会删除对应本地数据。卸载 Nota 会删除扩展的全部本地数据。开发者无法访问这些数据，也无法代为恢复。
+    </p>
+
+    <h2>第三方</h2>
+    <p>Nota 不向任何第三方共享数据。</p>
+
+    <h2>政策变更</h2>
+    <p>如本政策发生变更，会更新本页面的生效日期。</p>
+
+    <h2>联系</h2>
+    <p>
+      支持邮箱：<strong>TODO: 替换为你的支持邮箱</strong>
+    </p>
+  </body>
+</html>

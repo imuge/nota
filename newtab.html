@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nota</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar" aria-label="笔记"></aside>
+      <div id="main">
+        <header id="topbar">
+          <button
+            id="sidebar-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="折叠侧栏"
+            aria-expanded="true"
+            title="折叠侧栏"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+              <path d="M6 2.5v11" />
+            </svg>
+          </button>
+          <div class="topbar-spacer"></div>
+          <div class="segmented" role="group" aria-label="编辑模式">
+            <button type="button" data-mode="ir" aria-pressed="true" disabled>即时</button>
+            <button type="button" data-mode="source" aria-pressed="false" disabled>源码</button>
+          </div>
+          <button
+            id="outline-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="大纲"
+            aria-pressed="false"
+            title="大纲"
+            disabled
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 4h10M5 8h8M7 12h6" stroke-linecap="round" />
+            </svg>
+          </button>
+          <details id="view-menu" class="menu">
+            <summary class="menu-btn" aria-label="视图">
+              视图
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M2.5 4l2.5 2.5L7.5 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <div class="menu-panel" role="menu">
+              <div class="menu-label">模式</div>
+              <button type="button" class="menu-item" role="menuitemcheckbox" data-view-toggle="focusMode" aria-checked="false">专注模式</button>
+              <button type="button" class="menu-item" role="menuitemcheckbox" data-view-toggle="typewriterMode" aria-checked="false">打字机模式</button>
+              <div class="menu-separator"></div>
+              <div class="menu-label">主题</div>
+              <button type="button" class="menu-item" role="menuitemradio" data-theme-setting="system" aria-checked="false">跟随系统</button>
+              <button type="button" class="menu-item" role="menuitemradio" data-theme-setting="light" aria-checked="false">浅色</button>
+              <button type="button" class="menu-item" role="menuitemradio" data-theme-setting="dark" aria-checked="false">深色</button>
+            </div>
+          </details>
+          <button
+            id="export-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="导出 .md"
+            title="导出 .md"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M8 2.5v7M5.5 7 8 9.5 10.5 7M3 11.5v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <details id="more-menu" class="menu">
+            <summary class="icon-btn" aria-label="更多" title="更多">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <circle cx="3" cy="8" r="1.2" />
+                <circle cx="8" cy="8" r="1.2" />
+                <circle cx="13" cy="8" r="1.2" />
+              </svg>
+            </summary>
+            <div class="menu-panel" role="menu">
+              <button type="button" class="menu-item" role="menuitem" data-more="import">导入 .md</button>
+              <button type="button" class="menu-item" role="menuitem" data-more="delete">删除当前笔记</button>
+              <div class="menu-separator"></div>
+              <button type="button" class="menu-item" role="menuitem" data-more="shortcuts">快捷键说明</button>
+            </div>
+          </details>
+        </header>
+        <div id="conflict-banner" class="conflict-banner" role="alert" hidden>
+          <span>这篇笔记在另一个标签页被修改。</span>
+          <div class="conflict-actions">
+            <button type="button" class="btn" id="conflict-load">载入其他标签页的版本</button>
+            <button type="button" class="btn btn-primary" id="conflict-keep">保留本页</button>
+          </div>
+        </div>
+        <div id="editor-wrap">
+          <div id="editor-host"></div>
+          <aside id="outline" aria-label="大纲" hidden></aside>
+        </div>
+        <footer id="statusbar">
+          <span id="word-count">0 字</span>
+          <span id="save-status">已保存</span>
+        </footer>
+      </div>
+    </div>
+    <div id="blocker" hidden></div>
+    <input
+      id="import-input"
+      type="file"
+      accept=".md,.markdown,text/markdown,text/plain"
+      multiple
+      hidden
+    />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
